@@ -1,0 +1,41 @@
+const carrinho = [];
+
+function adicionarAoCarrinho(nome, preco) {
+  carrinho.push({ nome, preco });
+  atualizarCarrinho();
+}
+
+function atualizarCarrinho() {
+  const div = document.getElementById('itens-carrinho');
+  const totalSpan = document.getElementById('total');
+  if (carrinho.length === 0) {
+    div.innerHTML = 'Nenhum item no carrinho';
+    totalSpan.innerText = 'R$0';
+    return;
+  }
+  div.innerHTML = '';
+  let soma = 0;
+  carrinho.forEach((item, index) => {
+    soma += item.preco;
+    const itemDiv = document.createElement('div');
+    itemDiv.className = 'item-carrinho';
+    itemDiv.innerText = `${item.nome} - R$ ${item.preco}`;
+    div.appendChild(itemDiv);
+  });
+  totalSpan.innerText = `R$${soma}`;
+}
+
+function finalizarCompra() {
+  if (carrinho.length === 0) {
+    alert('Carrinho vazio!');
+    return;
+  }
+  let mensagem = 'Compra finalizada!\n\n';
+  carrinho.forEach((item) => {
+    mensagem += `${item.nome} - R$ ${item.preco}\n`;
+  });
+  mensagem += `\nTotal: R$ ${carrinho.reduce((s, i) => s + i.preco, 0)}`;
+  // Aqui pode redirecionar para WhatsApp
+  mensagem += `\n\nEntre em contato: WhatsApp 34 99828-5383`;
+  alert(mensagem);
+}
